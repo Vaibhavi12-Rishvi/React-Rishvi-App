@@ -1,0 +1,68 @@
+/* extra bottom padding leaves room for the CTA banner that overlaps the footer */
+.accreditations {
+  padding-bottom: 60px;
+}
+
+.accreditations__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.accreditation-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 100%;
+  padding: 36px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accreditation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.accreditation-card img {
+  flex: none;
+  width: 140px;
+  object-fit: contain;
+}
+
+.accreditation-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.accreditation-card h3 {
+  font-size: 1.5rem;
+}
+
+.accreditation-card p {
+  margin-top: 8px;
+}
+
+@media (max-width: 860px) {
+  .accreditations__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .accreditation-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}

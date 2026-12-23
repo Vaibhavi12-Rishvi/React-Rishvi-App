@@ -1,0 +1,65 @@
+/* hide the native cursor only on devices with a real mouse */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button {
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor span {
+  display: block;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease,
+    background 0.25s ease, border-color 0.25s ease;
+}
+
+.cursor--dot span {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent);
+}
+
+.cursor--ring span {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--color-accent);
+  background: rgba(47, 107, 255, 0.08);
+}
+
+/* over links and buttons: the ring grows and fills, the dot disappears */
+body[data-cursor='hover'] .cursor--ring span {
+  width: 64px;
+  height: 64px;
+  background: rgba(47, 107, 255, 0.16);
+}
+
+body[data-cursor='hover'] .cursor--dot span {
+  width: 0;
+  height: 0;
+}
+
+/* while the mouse button is held down */
+body[data-pressed] .cursor--ring span {
+  width: 26px;
+  height: 26px;
+  background: rgba(47, 107, 255, 0.3);
+}
+
+/* mouse has left the window */
+body[data-cursor='hidden'] .cursor span {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

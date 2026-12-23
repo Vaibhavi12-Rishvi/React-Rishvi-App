@@ -1,0 +1,46 @@
+.about__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+
+
+
+.about__button {
+  margin-top: 32px;
+}
+
+.about__images {
+  position: relative;
+  min-height: 460px;
+}
+
+.about__img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.about__img--one {
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 56%;
+}
+
+.about__img--two {
+  right: 0;
+  bottom: 0;
+  width: 74%;
+  height: 58%;
+  border: 6px solid var(--color-bg);
+}
+
+@media (max-width: 860px) {
+  .about__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

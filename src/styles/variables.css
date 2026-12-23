@@ -1,0 +1,27 @@
+:root {
+  --color-primary: #0f8cff;
+  --color-accent: #2f6bff; /* single solid colour used for buttons and the cursor */
+  --color-accent-dark: #1f52d6;
+  --color-secondary: #e028ff;
+  --color-purple: #7c5cff;
+  --color-dark: #0b1020;
+  --color-text: #4a5468;
+  --color-border: #e3e8f2;
+  --color-surface: #ffffff;
+  --color-bg: #f8fafd;
+
+  --gradient-brand: linear-gradient(90deg, #0f8cff 0%, #7c5cff 55%, #e028ff 100%);
+
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 14px rgba(20, 40, 90, 0.08);
+  --shadow-lg: 0 24px 60px rgba(60, 70, 160, 0.18);
+
+  --header-height: 76px;
+  --container-width: 1240px;
+}

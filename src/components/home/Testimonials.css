@@ -1,0 +1,212 @@
+.testimonials__ratings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.rating-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 34px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.rating-card strong {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rating-card__stars {
+  display: flex;
+  gap: 2px;
+  color: #f5b301;
+}
+
+.rating-card__stars svg {
+  fill: currentColor;
+}
+
+.rating-card p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.carousel {
+  position: relative;
+  margin-top: 48px;
+  padding-inline: 56px;
+}
+
+.carousel__track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.quote-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 34px 30px 28px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: quote-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.quote-card--1 { animation-delay: 0.08s; }
+.quote-card--2 { animation-delay: 0.16s; }
+
+/* the middle card is the highlighted one */
+.quote-card--1 {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--gradient-brand) border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.quote-card:hover {
+  transform: translateY(-6px);
+}
+
+@keyframes quote-in {
+  from { opacity: 0; transform: translateX(60px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.quote-card__mark {
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  font-family: Georgia, serif;
+  font-size: 7rem;
+  line-height: 1;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.18;
+}
+
+.quote-card__stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  color: #f5b301;
+}
+
+.quote-card__stars svg {
+  fill: currentColor;
+}
+
+.quote-card blockquote {
+  flex: 1;
+  margin: 0 0 24px;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.quote-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.quote-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #fff;
+  background: var(--gradient-brand);
+}
+
+.quote-card strong {
+  color: var(--color-dark);
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: calc(50% - 20px);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transform: scaleX(-1);
+  transition: background 0.2s, color 0.2s;
+}
+
+.carousel__arrow--next {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.carousel__arrow:hover {
+  color: #fff;
+  background: var(--color-accent);
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.carousel__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-border);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.carousel__dots button.is-active {
+  width: 28px;
+  background: var(--gradient-brand);
+}
+
+@media (max-width: 980px) {
+  .carousel__track { grid-template-columns: repeat(2, 1fr); }
+  .quote-card--2 { display: none; }
+}
+
+@media (max-width: 640px) {
+  .carousel { padding-inline: 0; }
+  .carousel__track { grid-template-columns: 1fr; }
+  .quote-card--1 { display: none; }
+  .carousel__arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-card { animation: none; }
+}

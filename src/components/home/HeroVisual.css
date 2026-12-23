@@ -1,0 +1,162 @@
+.visual {
+  --orbit-radius: 44cqw;
+  --logo-size: clamp(52px, 13cqw, 70px);
+
+  position: relative;
+  width: min(520px, 100%);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  margin-inline: auto;
+}
+
+.visual__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(124, 92, 255, 0.35);
+}
+
+.visual__ring--outer {
+  inset: 3%;
+}
+
+.visual__ring--inner {
+  inset: 24%;
+  border-color: rgba(15, 140, 255, 0.35);
+  animation: spin 50s linear infinite reverse;
+}
+
+.visual__core {
+  position: absolute;
+  inset: 36%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg), 0 0 0 14px rgba(124, 92, 255, 0.1);
+  animation: float 5s ease-in-out infinite;
+}
+
+.visual__core img {
+  width: 56%;
+}
+
+.visual__orbit {
+  position: absolute;
+  inset: 0;
+  animation: spin 40s linear infinite;
+}
+
+.visual__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin: calc(var(--logo-size) / -2);
+  transform: rotate(var(--angle)) translateX(var(--orbit-radius)) rotate(calc(var(--angle) * -1));
+}
+
+/* counter-rotate so the logos always stay upright */
+.visual__logo-inner {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  animation: spin 40s linear infinite reverse;
+}
+
+.visual__logo-inner img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.visual__card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  animation: float 6s ease-in-out infinite;
+}
+
+.visual__card--cert {
+  top: 4%;
+  right: -2%;
+  width: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.visual__card--cert img {
+  border-radius: 8px;
+}
+
+.visual__card--stat {
+  bottom: -4%;
+  left: -4%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  animation-delay: -2s;
+}
+
+.visual__card--stat strong {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.visual__card--stat span {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.visual__card--status {
+  bottom: -5%;
+  right: 2%;
+  animation-delay: -4s;
+}
+
+.visual__card--status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 560px) {
+  .visual__card--cert {
+    width: 150px;
+    right: 0;
+  }
+
+  .visual__card--stat {
+    left: 0;
+  }
+}
